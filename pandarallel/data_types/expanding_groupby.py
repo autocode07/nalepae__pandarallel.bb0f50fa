@@ -20,8 +20,6 @@ class ExpandingGroupBy:
                 len(data._groupby) if pandas_version < (1, 3) else data._grouper.ngroups
             )
 
-            chunks = chunk(nb_items, nb_workers)
-
             iterator = (
                 iter(data._groupby)
                 if pandas_version < (1, 3)
