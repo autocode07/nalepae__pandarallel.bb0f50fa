@@ -14,13 +14,6 @@ class ExpandingGroupBy:
         def get_chunks(
             nb_workers: int, data: PandasExpandingGroupby, *args, **kwargs
         ) -> Iterator[List[Tuple[int, pd.DataFrame]]]:
-            pandas_version = get_pandas_version()
-
-            nb_items = (
-                len(data._groupby) if pandas_version < (1, 3) else data._grouper.ngroups
-            )
-
-            chunks = chunk(nb_items, nb_workers)
 
             iterator = (
                 iter(data._groupby)
@@ -28,8 +21,15 @@ class ExpandingGroupBy:
                 else data._grouper.get_iterator(data.obj)
             )
 
+            chunks = chunk(nb_items, nb_workers)
+            pandas_version = get_pandas_version()
+
             for chunk_ in chunks:
                 yield [next(iterator) for _ in range(chunk_.stop - chunk_.start)]
+
+            nb_items = (
+                len(data._groupby) if pandas_version < (1, 3) else data._grouper.ngroups
+            )
 
         @staticmethod
         def get_work_extra(data: PandasExpandingGroupby):
