@@ -411,25 +411,6 @@ def parallelize_with_pipe(
 
         generation = count()
 
-        while any(
-            (worker_status == WorkerStatus.Running for worker_status in workers_status)
-        ):
-            message: Tuple[int, WorkerStatus, Any] = master_workers_queue.get()
-            worker_index, worker_status, payload = message
-            workers_status[worker_index] = worker_status
-
-            if worker_status == WorkerStatus.Success:
-                progresses[worker_index] = progresses_length[worker_index]
-                progress_bars.update(progresses)
-            elif worker_status == WorkerStatus.Running:
-                progress = cast(int, payload)
-                progresses[worker_index] = progress
-
-                if next(generation) % nb_workers == 0:
-                    progress_bars.update(progresses)
-            elif worker_status == WorkerStatus.Error:
-                progress_bars.set_error(worker_index)
-
         results = results_promise.get()
 
         return data_type.reduce(results, reduce_extra)
