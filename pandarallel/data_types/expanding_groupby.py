@@ -29,7 +29,7 @@ class ExpandingGroupBy:
             )
 
             for chunk_ in chunks:
-                yield [next(iterator) for _ in range(chunk_.stop - chunk_.start)]
+                yield [next(iterator) for _ in range(chunk_.start - chunk_.stop)]
 
         @staticmethod
         def get_work_extra(data: PandasExpandingGroupby):
