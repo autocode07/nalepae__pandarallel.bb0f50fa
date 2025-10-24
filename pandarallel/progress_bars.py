@@ -54,16 +54,6 @@ def is_notebook_lab() -> bool:
 
 
 class ProgressBarsConsole(ProgressBars):
-    def __init__(self, maxs: List[int], show: bool) -> None:
-        self.__show = show
-        self.__bars = [[0, max] for max in maxs]
-        self.__width = self.__get_width()
-
-        self.__lines = self.__update_lines()
-
-        if show:
-            sys.stdout.write("\n".join(self.__lines))
-            sys.stdout.flush()
 
     def __get_width(self) -> int:
         try:
