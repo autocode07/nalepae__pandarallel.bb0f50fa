@@ -311,15 +311,6 @@ def parallelize_with_memory_file_system(
                 if worker_status == WorkerStatus.Success:
                     progresses[worker_index] = progresses_length[worker_index]
                     progress_bars.update(progresses)
-                elif worker_status == WorkerStatus.Running:
-                    progress = cast(int, payload)
-                    progresses[worker_index] = progress
-
-                    if next(generation) % nb_workers == 0:
-                        progress_bars.update(progresses)
-                elif worker_status == WorkerStatus.Error:
-                    progress_bars.set_error(worker_index)
-                    progress_bars.update(progresses)
 
             return wrapped_reduce_function(
                 (Path(output_file.name) for output_file in output_files),
